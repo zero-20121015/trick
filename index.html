@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重要文件预览</title> 
+    <style>
+        body {
+            background-color: #000;
+            color: #00ff41;
+            font-family: sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+        #login-screen { display: block; }
+        #prank-screen { 
+            display: none; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .box { border: 1px solid #333; padding: 40px; border-radius: 5px; }
+        input { background: none; border: 1px solid #00ff41; color: white; padding: 10px; margin: 20px 0; text-align: center; width: 80%; }
+        button { background: #00ff41; color: black; border: none; padding: 12px 30px; cursor: pointer; font-weight: bold; }
+        .scary-text { color: #ff0000; font-size: 48px; font-weight: bold; margin-bottom: 20px; }
+        .clown-icon { font-size: 120px; }
+    </style>
+</head>
+<body>
+    <div id="login-screen">
+        <div class="box">
+            <h2 style="letter-spacing: 2px;">PASSWORD</h2>
+            <input type="password" id="pw" placeholder="••••••">
+            <br>
+            <button onclick="runPrank()">CONFIRM</button>
+        </div>
+    </div>
+    <div id="prank-screen">
+        <div class="scary-text">你被骗了！</div>
+        <div class="clown-icon">🤡</div>
+    </div>
+    <audio id="music" preload="auto">
+        <source src="https://www.myinstants.com/media/sounds/rick-rolled.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        function runPrank() {
+            var input = document.getElementById('pw').value;
+            var music = document.getElementById('music');
+            if (input === '0007') {
+                music.play();
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('prank-screen').style.display = 'flex';
+                if (window.navigator.vibrate) { window.navigator.vibrate(200); }
+            } else {
+                alert('ACCESS DENIED. TRY AGAIN.');
+            }
+        }
+    </script>
+</body>
+</html>
